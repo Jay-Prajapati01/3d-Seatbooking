@@ -1,10 +1,10 @@
-# CineView 3D Interactive Seat Booking System
+# Cineview 3D Interactive Seat Booking System
 
 Reusable product and engineering guide for building interactive 3D venue exploration, seat selection, and venue-authoring experiences in future projects.
 
 ## 1. Product purpose
 
-CineView lets a visitor understand a venue spatially before choosing a seat. Instead of relying only on a flat seating chart, the visitor can explore a 3D venue, inspect sections, select seats, and preview the view from a selected position. A companion venue builder turns a measured floor plan into editable venue geometry and a live 3D preview.
+Cineview lets a visitor understand a venue spatially before choosing a seat. Instead of relying only on a flat seating chart, the visitor can explore a 3D venue, inspect sections, select seats, and preview the view from a selected position. A companion venue builder turns a measured floor plan into editable venue geometry and a live 3D preview.
 
 This document describes the current project as implemented. It is a blueprint for reuse, not a claim that the current demo processes real payments or synchronizes bookings across users.
 
@@ -46,6 +46,7 @@ The Studio is a browser-based authoring workflow with a 2D plan editor beside a 
 
 - Start from a blank measured site or a sample venue/site-map template.
 - Upload a top-down PNG, JPEG, WebP, or SVG floor plan as a tracing background.
+- Uploading a plan creates an approximate editable cinema draft (screen plus front and rear seating sections) immediately, so the 3D preview is populated without first drawing sections manually. This starter layout is proportional to the image dimensions and is not computer-vision extraction of the source plan.
 - Calibrate pixels to metres by marking a known distance and entering its real-world length.
 - Set the venue focal point, then draw seating sections and venue blocks over the plan.
 - Configure section shape, rows, seats per row, spacing, orientation, and other properties through the inspector.
@@ -56,6 +57,8 @@ The Studio is a browser-based authoring workflow with a 2D plan editor beside a 
 - Preview the resulting venue in 3D while editing the plan.
 
 Treat uploaded plans as user-controlled content. For production, set file size/type limits, validate SVG safely, avoid storing sensitive plans without consent, and define a retention policy.
+
+The upload-generated layout is a convenience starting point. A 2D image alone cannot reliably reveal true dimensions, row counts, aisle boundaries, or seat coordinates. Users should calibrate using a known measurement and adjust the suggested screen and sections. Exact automatic reconstruction would need a plan-analysis pipeline (for example, OCR and image segmentation, optionally a vision service) plus confidence indicators and human review.
 
 ## 4. Smoothness and rendering design
 

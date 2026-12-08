@@ -192,13 +192,38 @@ export function VenueStudio() {
         const w = im.naturalWidth || 1200;
         const hh = im.naturalHeight || 900;
         if (Math.max(w, hh) < 600) toast("Low-resolution plan", { description: "Seats will be harder to place accurately. 1500 px or more works best." });
-        const ppm = w / doc.width;
-        commit((d) => ({ ...d, background: { url, w, h: hh, ppm, opacity: 0.85, visible: true }, depth: Math.max(d.depth, Math.ceil(hh / ppm)) }));
+        // Create a useful editable cinema draft immediately. A raster plan does not
+        // contain trustworthy dimensions or semantic labels, so this is a clearly
+        // approximate seat layout over the image, ready for calibration and edits.
+        const ppm = Math.max(w, hh) / 60;
+        const width = Math.max(20, w / ppm);
+        const depth = Math.max(20, hh / ppm);
+        const focal = { x: width / 2, y: depth * 0.2 };
+        const left = width * 0.18;
+        const right = width * 0.82;
+        const frontY = depth * 0.34;
+        const backY = depth * 0.68;
+        const screenW = width * 0.42;
+        const estimatedRows = Math.max(6, Math.min(18, Math.round(depth * 0.24)));
+        const sections = [
+          makeSection({ x: left, y: frontY }, { x: right, y: frontY }, "Front seating", { rows: estimatedRows, tier: 0, bulge: -width * 0.015 }),
+          makeSection({ x: left, y: backY }, { x: right, y: backY }, "Rear seating", { rows: estimatedRows, tier: 1, bulge: width * 0.015 }),
+        ];
+        const screen = makeBlock("screen", width / 2, depth * 0.12, { name: "Screen (approx.)", w: screenW, h: 5 });
+        commit((d) => ({
+          ...d,
+          name: f.name.replace(/\.[^.]+$/, "") || "Uploaded cinema plan",
+          width,
+          depth,
+          focal,
+          background: { url, w, h: hh, ppm, opacity: 0.72, visible: true },
+          elements: [screen, ...sections],
+        }));
         setDialog(null);
         setUploadErr(null);
         setCalib(null);
-        setTool("calibrate");
-        toast.success("Plan added", { description: "Now set the scale: click both ends of a known distance." });
+        setTool("select");
+        toast.success("3D draft created", { description: "Approximate screen and seating rows are ready. Calibrate the plan and adjust the draft to match it." });
       };
       im.onerror = () => setUploadErr("That image couldn't be read. Try exporting it again as PNG.");
       im.src = url;
@@ -251,7 +276,7 @@ export function VenueStudio() {
           <Button asChild variant="ghost" size="icon" className="h-8 w-8 shrink-0">
             <Link to="/" aria-label="Home"><ArrowLeft className="h-4 w-4" /></Link>
           </Button>
-          <h1 className="mr-2 truncate font-semibold">Venue Builder</h1>
+          <h1 className="mr-2 truncate font-semibold">Cineview — Venue Builder</h1>
           <Button size="sm" variant="ghost" onClick={() => setDialog("new")}><FilePlus2 className="h-4 w-4" /> New</Button>
           <Button size="sm" variant="ghost" onClick={() => { setUploadErr(null); setDialog("upload"); }}><Upload className="h-4 w-4" /> Upload plan</Button>
           <Button size="sm" variant="ghost" onClick={() => importRef.current?.click()}><FolderOpen className="h-4 w-4" /> Open</Button>
@@ -391,7 +416,7 @@ export function VenueStudio() {
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Upload a floor plan</DialogTitle>
-              <DialogDescription>The plan becomes a tracing layer. You draw sections and blocks on top of it.</DialogDescription>
+              <DialogDescription>Uploading a plan creates an approximate editable 3D cinema draft with a screen and seating rows. Calibrate and review it against the drawing for accuracy.</DialogDescription>
             </DialogHeader>
             <div className="space-y-3 text-sm">
               <div className="rounded-lg border border-border p-3">

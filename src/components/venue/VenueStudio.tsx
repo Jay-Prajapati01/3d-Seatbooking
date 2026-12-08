@@ -198,18 +198,21 @@ export function VenueStudio() {
         const ppm = Math.max(w, hh) / 60;
         const width = Math.max(20, w / ppm);
         const depth = Math.max(20, hh / ppm);
-        const focal = { x: width / 2, y: depth * 0.2 };
-        const left = width * 0.18;
-        const right = width * 0.82;
-        const frontY = depth * 0.34;
-        const backY = depth * 0.68;
-        const screenW = width * 0.42;
-        const estimatedRows = Math.max(6, Math.min(18, Math.round(depth * 0.24)));
-        const sections = [
-          makeSection({ x: left, y: frontY }, { x: right, y: frontY }, "Front seating", { rows: estimatedRows, tier: 0, bulge: -width * 0.015 }),
-          makeSection({ x: left, y: backY }, { x: right, y: backY }, "Rear seating", { rows: estimatedRows, tier: 1, bulge: width * 0.015 }),
-        ];
-        const screen = makeBlock("screen", width / 2, depth * 0.12, { name: "Screen (approx.)", w: screenW, h: 5 });
+        const focal = { x: width / 2, y: depth * 0.15 };
+        const split = [0.36, 0.55, 0.75];
+        const tiers = [0, 1, 2];
+        const labels = ["Classic", "Prime", "Extra legroom"];
+        const sections = split.flatMap((ratio, i) => {
+          const y = depth * ratio;
+          const halfSpan = width * (i === 2 ? 0.31 : 0.27);
+          const aisleGap = width * 0.055;
+          const rows = Math.max(2, Math.min(7, Math.round(depth * 0.09)));
+          return [
+            makeSection({ x: width / 2 - aisleGap - halfSpan, y }, { x: width / 2 - aisleGap, y }, `${labels[i]} left`, { rows, tier: tiers[i]!, spacing: i === 2 ? 0.62 : 0.54 }),
+            makeSection({ x: width / 2 + aisleGap, y }, { x: width / 2 + aisleGap + halfSpan, y }, `${labels[i]} right`, { rows, tier: tiers[i]!, spacing: i === 2 ? 0.62 : 0.54 }),
+          ];
+        });
+        const screen = makeBlock("screen", width / 2, depth * 0.09, { name: "Cinema screen (approx.)", w: width * 0.58, h: 6, d: 0.35 });
         commit((d) => ({
           ...d,
           name: f.name.replace(/\.[^.]+$/, "") || "Uploaded cinema plan",
@@ -223,7 +226,7 @@ export function VenueStudio() {
         setUploadErr(null);
         setCalib(null);
         setTool("select");
-        toast.success("3D draft created", { description: "Approximate screen and seating rows are ready. Calibrate the plan and adjust the draft to match it." });
+        toast.success("Cinema seating draft created", { description: "Classic, Prime, and Extra Legroom banks are split around a center aisle. Calibrate dimensions and adjust rows against the image." });
       };
       im.onerror = () => setUploadErr("That image couldn't be read. Try exporting it again as PNG.");
       im.src = url;
@@ -416,21 +419,21 @@ export function VenueStudio() {
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Upload a floor plan</DialogTitle>
-              <DialogDescription>Uploading a plan creates an approximate editable 3D cinema draft with a screen and seating rows. Calibrate and review it against the drawing for accuracy.</DialogDescription>
+              <DialogDescription>Seat-map screenshots and floor plans can both be used as references. Uploading creates an editable cinema draft with price zones and a center aisle. Review dimensions and rows against your image.</DialogDescription>
             </DialogHeader>
             <div className="space-y-3 text-sm">
               <div className="rounded-lg border border-border p-3">
                 <h3 className="mb-2 flex items-center gap-1.5 font-semibold"><Info className="h-4 w-4 text-primary" /> What works best</h3>
                 <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
                   <li><b className="text-foreground">Format:</b> PNG, JPG, WebP or SVG, up to 10 MB.</li>
-                  <li><b className="text-foreground">View:</b> a straight top-down plan, not a photo taken at an angle or a 3D render.</li>
+                  <li><b className="text-foreground">Best references:</b> a top-down venue plan or clear cinema seat-map screenshot with visible rows and aisles.</li>
                   <li><b className="text-foreground">Scale:</b> include a scale bar or one known measurement (e.g. pitch length, stage width).</li>
                   <li><b className="text-foreground">Size:</b> at least 1500 px on the long side; crop to the venue's outer walls.</li>
                   <li><b className="text-foreground">Clarity:</b> light background with dark lines; seat blocks and the stage clearly marked.</li>
                 </ul>
               </div>
               <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Upload the plan.</li>
+                <li>Upload a venue plan or cinema seat-map screenshot. CineView creates an editable starter seating layout.</li>
                 <li>Set scale: click both ends of a known distance, type its real length.</li>
                 <li>Click the stage or pitch centre (focal point).</li>
                 <li>Trace each seating block's front edge with the Seating section tool, then fine-tune in Properties.</li>

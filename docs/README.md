@@ -1,6 +1,6 @@
 # Project documentation
 
-This folder contains development notes for Tessera, the 3D seat booking project.
+This folder contains development notes for CineView, the 3D seat booking project.
 
 ## Contents
 

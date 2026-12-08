@@ -1,4 +1,4 @@
-# Tessera — 3D Seat Booking
+# CineView 3D Interactive Seat Booking System
 
 Interactive 3D seat maps, view-from-seat previews, and a blueprint-to-3D venue builder.
 

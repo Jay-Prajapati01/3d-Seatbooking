@@ -5,9 +5,9 @@ import { VENUE_SUMMARIES } from "@/lib/venue/venues";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tessera — 3D seat booking & venue mapping" },
+      { title: "CineView 3D Interactive Seat Booking System" },
       { name: "description", content: "Explore stadiums, theatres, arenas and amphitheatres in 3D, see the view from any seat, and turn floor plans into 3D seat maps." },
-      { property: "og:title", content: "Tessera — 3D seat booking & venue mapping" },
+      { property: "og:title", content: "CineView 3D Interactive Seat Booking System" },
       { property: "og:description", content: "Pick seats in 3D, preview the view, and build venues from blueprints." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -24,7 +24,7 @@ function Index() {
       <div className="mx-auto max-w-6xl px-5 py-10 sm:py-16">
         <header className="mb-12 flex items-center gap-2 font-mono text-sm text-muted-foreground">
           <span className="grid h-7 w-7 place-items-center rounded-md bg-primary font-bold text-primary-foreground">T</span>
-          TESSERA
+          CINEVIEW
         </header>
         <section className="mb-14 max-w-3xl">
           <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">

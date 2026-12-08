@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { SeatField } from "./SeatField";
 import { CameraRig } from "./CameraRig";
-import { AmphitheaterScene, ArenaScene, StadiumScene, TheaterScene, type Lighting } from "./Scenes";
+import { AmphitheaterScene, ArenaScene, CinemaRoomScene, StadiumScene, TheaterScene, type Lighting } from "./Scenes";
 import { SelectionTray, type TrayItem } from "./SelectionTray";
 import { AVAILABLE, BookingStore, HELD, MINE, SOLD, mulberry32 } from "@/lib/venue/booking";
 import type { VenueLayout } from "@/lib/venue/types";
@@ -19,7 +19,8 @@ export function seatLabel(v: VenueLayout, i: number) {
 }
 
 export function VenueExperience({ venue }: { venue: VenueLayout }) {
-  const store = useMemo(() => new BookingStore(venue.seats.length, 0.34, venue.id.length * 31), [venue]);
+  const isCinema = venue.id === "cineview-cinema";
+  const store = useMemo(() => new BookingStore(venue.seats.length, isCinema ? 0.48 : 0.34, venue.id.length * 31), [venue, isCinema]);
   const version = useSyncExternalStore(store.subscribe, store.getVersion, store.getVersion);
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
@@ -91,10 +92,11 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
 
   // simulated other guests
   useEffect(() => {
+    if (isCinema) return;
     const rnd = mulberry32(99);
     const t = setInterval(() => store.simulate(rnd, sectionLabel), 1400);
     return () => clearInterval(t);
-  }, [store, sectionLabel]);
+  }, [store, sectionLabel, isCinema]);
 
   // hold timer
   useEffect(() => {
@@ -154,7 +156,7 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
         onCreated={() => requestAnimationFrame(() => setReady(true))}
       >
         {venue.kind === "stadium" && <StadiumScene lighting={lighting} />}
-        {venue.kind === "theater" && <TheaterScene />}
+        {isCinema ? <CinemaRoomScene /> : venue.kind === "theater" ? <TheaterScene /> : null}
         {venue.kind === "arena" && <ArenaScene />}
         {venue.kind === "amphitheater" && <AmphitheaterScene />}
         <SeatField
@@ -167,9 +169,9 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
           focused={focused}
           onHover={setHovered}
           onPick={pick}
-          riserColor={venue.kind === "theater" ? "#3a2a22" : venue.kind === "stadium" && lighting === "night" ? "#4d5160" : "#8f8a80"}
+          riserColor={isCinema ? "#454957" : venue.kind === "theater" ? "#3a2a22" : venue.kind === "stadium" && lighting === "night" ? "#4d5160" : "#8f8a80"}
         />
-        <CameraRig mode={mode} seat={focusSeat} focal={venue.focal} home={venue.camera} flyTo={flyTo} />
+        <CameraRig mode={mode} seat={focusSeat} focal={venue.focal} home={venue.camera} flyTo={flyTo} maxDistance={isCinema ? 75 : 320} />
       </Canvas>
 
       {/* top bar */}
@@ -180,8 +182,8 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
           </Button>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-semibold sm:text-base">{venue.name}</h1>
-            <p className="truncate font-mono text-[11px] text-muted-foreground">
-              {venue.seats.length.toLocaleString()} seats · {(counts[AVAILABLE] ?? 0).toLocaleString()} open
+          <p className="truncate font-mono text-[11px] text-muted-foreground">
+              {venue.seats.length.toLocaleString()} seats · {(counts[AVAILABLE] ?? 0).toLocaleString()} {isCinema ? "demo open" : "open"}
             </p>
           </div>
         </div>
@@ -222,7 +224,7 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
             <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-secondary ring-1 ring-border" />Sold</span>
           </div>
         </div>
-        <div className="pointer-events-auto rounded-xl border border-border bg-panel p-3 backdrop-blur-md">
+        {!isCinema && <div className="pointer-events-auto rounded-xl border border-border bg-panel p-3 backdrop-blur-md">
           <h2 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <Radio className="h-3.5 w-3.5 text-success" /> Live · {(counts[HELD] ?? 0).toLocaleString()} on hold
           </h2>
@@ -230,7 +232,7 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
             {store.activity.length === 0 && <li>Watching for activity…</li>}
             {store.activity.map((a) => <li key={a.id} className="animate-in fade-in">{a.text}</li>)}
           </ul>
-        </div>
+        </div>}
       </div>
 
       {zoomSection !== null && mode === "orbit" && (

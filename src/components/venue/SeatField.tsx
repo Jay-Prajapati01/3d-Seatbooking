@@ -14,9 +14,9 @@ function seatGeometry(spacing: number) {
   return g;
 }
 
-const C_HELD = new THREE.Color("#8a8478");
-const C_SOLD = new THREE.Color("#2e3038");
-const C_MINE = new THREE.Color("#fff6dc");
+const C_HELD = new THREE.Color("#e2b95c");
+const C_SOLD = new THREE.Color("#697181");
+const C_MINE = new THREE.Color("#ffb82f");
 const C_HOVER = new THREE.Color("#ffffff");
 
 type Props = {

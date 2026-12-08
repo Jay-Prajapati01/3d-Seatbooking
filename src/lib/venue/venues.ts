@@ -190,7 +190,7 @@ function cinema(): VenueLayout {
     tagline: `${seats.length} seats across ${model.rows.length} rows · reference model with estimated geometry`,
     tiers: categories.map((key, i) => ({ id: key, name: tierNames[i]!, price: model.categories[key]?.priceBeforeGST ?? 0, color: colors[i]! })),
     sections, seats, focal: [model.screen.center.x, model.screen.center.y, model.screen.center.z], spacing: 0.6,
-    camera: { position: [0, 16, 29], target: [0, 2, 12] },
+    camera: { position: [0, 31, 38], target: [0, 2.5, 11] },
   };
 }
 

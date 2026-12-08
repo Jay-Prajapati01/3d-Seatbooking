@@ -176,6 +176,54 @@ export function TheaterScene() {
   );
 }
 
+/** Compact auditorium shell for the coordinate-derived cinema model (screen at z=0). */
+export function CinemaRoomScene() {
+  return (
+    <>
+      <color attach="background" args={["#090d16"]} />
+      <fog attach="fog" args={["#090d16", 34, 78]} />
+      <hemisphereLight args={["#c9d8ee", "#10131b", 1.15]} />
+      <directionalLight position={[-8, 12, 9]} intensity={1.8} color="#d8e6ff" />
+      <pointLight position={[0, 7, 2]} intensity={190} distance={28} color="#93baff" />
+      <pointLight position={[0, 6, 20]} intensity={95} distance={22} color="#ffcf8a" />
+      {/* Carpeted floor and a restrained, dark auditorium shell. */}
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.08, 11.5]} receiveShadow>
+        <planeGeometry args={[15, 25]} />
+        <meshStandardMaterial color="#242733" roughness={0.96} />
+      </mesh>
+      <mesh position={[-7.65, 4.5, 11.5]}><boxGeometry args={[0.3, 9, 26]} /><meshStandardMaterial color="#171b26" roughness={0.92} /></mesh>
+      <mesh position={[7.65, 4.5, 11.5]}><boxGeometry args={[0.3, 9, 26]} /><meshStandardMaterial color="#171b26" roughness={0.92} /></mesh>
+      <mesh position={[0, 4.5, 24.6]}><boxGeometry args={[15.4, 9, 0.3]} /><meshStandardMaterial color="#171b26" roughness={0.92} /></mesh>
+      {/* Wall acoustic panels */}
+      {Array.from({ length: 8 }, (_, i) => {
+        const z = 2 + i * 2.8;
+        return [-1, 1].map((side) => (
+          <mesh key={`${side}-${i}`} position={[side * 7.48, 3.1, z]}>
+            <boxGeometry args={[0.08, 2.2, 1.7]} />
+            <meshStandardMaterial color={i % 2 ? "#242a38" : "#1c2230"} roughness={0.8} />
+          </mesh>
+        ));
+      })}
+      {/* Screen plane faces the seating rows (+Z). */}
+      <mesh position={[0, 4.32, 0.03]}>
+        <planeGeometry args={[12, 5.02]} />
+        <meshStandardMaterial color="#d9e5f5" emissive="#9fc5ff" emissiveIntensity={0.7} roughness={0.24} />
+      </mesh>
+      <mesh position={[0, 4.32, -0.12]}>
+        <boxGeometry args={[12.2, 5.22, 0.12]} />
+        <meshStandardMaterial color="#070a10" roughness={0.45} />
+      </mesh>
+      {/* Low aisle guide lights */}
+      {[-0.55, 0.55].flatMap((x) => Array.from({ length: 8 }, (_, i) => (
+        <mesh key={`${x}-${i}`} position={[x, 0.04 + i * 0.012, 5.2 + i * 1.05]}>
+          <sphereGeometry args={[0.045, 8, 6]} />
+          <meshStandardMaterial color="#f2bd58" emissive="#f2a52b" emissiveIntensity={1.4} />
+        </mesh>
+      )))}
+    </>
+  );
+}
+
 export function ArenaScene() {
   const court = useMemo(() => courtTexture(), []);
   return (

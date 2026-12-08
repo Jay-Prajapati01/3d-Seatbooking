@@ -7,10 +7,15 @@ import { HELD, MINE, SOLD } from "@/lib/venue/booking";
 
 function seatGeometry(spacing: number) {
   const w = spacing * 0.86;
-  const cushion = new THREE.BoxGeometry(w, 0.09, 0.44).translate(0, 0.44, 0.02);
-  const back = new THREE.BoxGeometry(w, 0.5, 0.07).translate(0, 0.72, -0.2);
+  const cushion = new THREE.BoxGeometry(w * 0.78, 0.12, 0.43).translate(0, 0.47, 0.02);
+  const back = new THREE.BoxGeometry(w * 0.82, 0.48, 0.12).translate(0, 0.76, -0.19);
   back.rotateX(-0.12);
-  const g = mergeGeometries([cushion, back])!;
+  const arms = [-1, 1].map((side) => new THREE.BoxGeometry(w * 0.13, 0.14, 0.48).translate(side * w * 0.44, 0.57, -0.005));
+  const legs = [-1, 1].flatMap((side) => [
+    new THREE.BoxGeometry(w * 0.1, 0.28, 0.08).translate(side * w * 0.37, 0.22, 0.15),
+    new THREE.BoxGeometry(w * 0.1, 0.28, 0.08).translate(side * w * 0.37, 0.22, -0.16),
+  ]);
+  const g = mergeGeometries([cushion, back, ...arms, ...legs])!;
   return g;
 }
 

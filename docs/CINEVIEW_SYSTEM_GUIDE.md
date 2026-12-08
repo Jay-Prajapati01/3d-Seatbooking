@@ -1,4 +1,4 @@
-# Cineview 3D Interactive Seat Booking System
+# CineView 3D Interactive Seat Booking System
 
 Reusable product and engineering guide for building interactive 3D venue exploration, seat selection, and venue-authoring experiences in future projects.
 

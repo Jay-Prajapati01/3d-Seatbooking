@@ -79,9 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CineView 3D Interactive Seat Booking System" },
+      { title: "Cineview 3D Interactive Seat Booking System" },
       { name: "description", content: "Interactive 3D seat maps, view-from-seat previews and a blueprint-to-3D venue builder." },
-      { property: "og:title", content: "CineView 3D Interactive Seat Booking System" },
+      { property: "og:title", content: "Cineview 3D Interactive Seat Booking System" },
       { property: "og:description", content: "Interactive 3D seat maps, view-from-seat previews and a blueprint-to-3D venue builder." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

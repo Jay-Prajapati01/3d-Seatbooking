@@ -10,7 +10,7 @@ export const Route = createFileRoute("/venue/$venueId")({
     return { id: v.id, name: v.name, tagline: v.tagline };
   },
   head: ({ loaderData }) => {
-    const title = loaderData ? `${loaderData.name} — 3D seat map | CineView` : "Venue | CineView";
+    const title = loaderData ? `${loaderData.name} — 3D seat map | Cineview` : "Venue | Cineview";
     const description = loaderData ? `${loaderData.tagline}. Pick seats in 3D and preview the view.` : "Interactive 3D seat map.";
     return {
       meta: [

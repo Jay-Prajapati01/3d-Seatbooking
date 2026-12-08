@@ -1,0 +1,4843 @@
+{
+  "schemaVersion": "1.1",
+  "id": "screenshot-auditorium-001",
+  "verification": "estimated_geometry_from_booking_screenshots",
+  "units": "m",
+  "coordinateSystem": {
+    "handedness": "right",
+    "x": "positive toward right of top-view map",
+    "y": "up",
+    "z": "positive toward rear; screen at z=0",
+    "seatForward": "negative Z",
+    "yawZero": "negative Z"
+  },
+  "provenance": {
+    "observed": [
+      "row labels",
+      "seat counts",
+      "seat numbering A-M",
+      "seat categories",
+      "displayed prices before GST",
+      "seat availability snapshot",
+      "aisle break after eight seats in rows A-M"
+    ],
+    "assumed": [
+      "all physical measurements and XYZ coordinates",
+      "flat screen despite curved booking icon",
+      "floor elevations",
+      "row N temporary IDs",
+      "seat facing direction",
+      "eye height",
+      "wall locations",
+      "platform boundaries and chair heights",
+      "side circulation and access route not verified"
+    ],
+    "note": "No live availability; selected reflects screenshot only. No actual cinema name or physical scale supplied."
+  },
+  "room": {
+    "width": 15,
+    "length": 25,
+    "height": 9,
+    "bounds": {
+      "xMin": -7.5,
+      "xMax": 7.5,
+      "zMin": -1,
+      "zMax": 24
+    }
+  },
+  "screen": {
+    "width": 12,
+    "height": 5.0209,
+    "aspectRatio": 2.39,
+    "bottomY": 1.8,
+    "center": {
+      "x": 0,
+      "y": 4.3105,
+      "z": 0
+    },
+    "curvatureRadius": null,
+    "normal": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    }
+  },
+  "geometry": {
+    "standardSeatPitch": 0.6,
+    "standardRowPitch": 1.1,
+    "reclinerSeatPitch": 0.8,
+    "centralAisleClearWidth": 1.45,
+    "centralAisleCenterX": 0.2,
+    "centralAisleRows": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J",
+      "K",
+      "L",
+      "M"
+    ],
+    "sideAisles": "unverified; use remaining side clearance for demo only",
+    "rowRise": 0.25,
+    "eyeHeightAbovePlatform": 1.15,
+    "platformAssumption": "Full-width stepped platforms, including stepped aisle; actual aisle stair subdivisions unknown.",
+    "centralAisleEndsBeforeRow": "N",
+    "screenPlaneZ": 0
+  },
+  "categories": {
+    "classic": {
+      "priceBeforeGST": 313.56,
+      "currency": "INR"
+    },
+    "prime": {
+      "priceBeforeGST": 355.92,
+      "currency": "INR"
+    },
+    "extra_legroom": {
+      "priceBeforeGST": 381.36,
+      "currency": "INR"
+    },
+    "recliner": {
+      "priceBeforeGST": 610.16,
+      "currency": "INR"
+    }
+  },
+  "rows": [
+    {
+      "id": "A",
+      "category": "classic",
+      "seatCount": 13,
+      "floorElevation": 0.0,
+      "z": 5.5,
+      "seatIds": [
+        "A13",
+        "A12",
+        "A11",
+        "A10",
+        "A9",
+        "A8",
+        "A7",
+        "A6",
+        "A5",
+        "A4",
+        "A3",
+        "A2",
+        "A1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 4.7,
+        "zMax": 6.05,
+        "topY": 0.0
+      }
+    },
+    {
+      "id": "B",
+      "category": "classic",
+      "seatCount": 13,
+      "floorElevation": 0.25,
+      "z": 6.6,
+      "seatIds": [
+        "B13",
+        "B12",
+        "B11",
+        "B10",
+        "B9",
+        "B8",
+        "B7",
+        "B6",
+        "B5",
+        "B4",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 6.05,
+        "zMax": 7.15,
+        "topY": 0.25
+      }
+    },
+    {
+      "id": "C",
+      "category": "classic",
+      "seatCount": 13,
+      "floorElevation": 0.5,
+      "z": 7.7,
+      "seatIds": [
+        "C13",
+        "C12",
+        "C11",
+        "C10",
+        "C9",
+        "C8",
+        "C7",
+        "C6",
+        "C5",
+        "C4",
+        "C3",
+        "C2",
+        "C1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 7.15,
+        "zMax": 8.525,
+        "topY": 0.5
+      }
+    },
+    {
+      "id": "D",
+      "category": "prime",
+      "seatCount": 13,
+      "floorElevation": 0.75,
+      "z": 9.35,
+      "seatIds": [
+        "D13",
+        "D12",
+        "D11",
+        "D10",
+        "D9",
+        "D8",
+        "D7",
+        "D6",
+        "D5",
+        "D4",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 8.525,
+        "zMax": 9.9,
+        "topY": 0.75
+      }
+    },
+    {
+      "id": "E",
+      "category": "prime",
+      "seatCount": 13,
+      "floorElevation": 1.0,
+      "z": 10.45,
+      "seatIds": [
+        "E13",
+        "E12",
+        "E11",
+        "E10",
+        "E9",
+        "E8",
+        "E7",
+        "E6",
+        "E5",
+        "E4",
+        "E3",
+        "E2",
+        "E1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 9.9,
+        "zMax": 11.0,
+        "topY": 1.0
+      }
+    },
+    {
+      "id": "F",
+      "category": "prime",
+      "seatCount": 13,
+      "floorElevation": 1.25,
+      "z": 11.55,
+      "seatIds": [
+        "F13",
+        "F12",
+        "F11",
+        "F10",
+        "F9",
+        "F8",
+        "F7",
+        "F6",
+        "F5",
+        "F4",
+        "F3",
+        "F2",
+        "F1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 11.0,
+        "zMax": 12.1,
+        "topY": 1.25
+      }
+    },
+    {
+      "id": "G",
+      "category": "prime",
+      "seatCount": 13,
+      "floorElevation": 1.5,
+      "z": 12.65,
+      "seatIds": [
+        "G13",
+        "G12",
+        "G11",
+        "G10",
+        "G9",
+        "G8",
+        "G7",
+        "G6",
+        "G5",
+        "G4",
+        "G3",
+        "G2",
+        "G1"
+      ],
+      "blocks": [
+        8,
+        5
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 12.1,
+        "zMax": 13.525,
+        "topY": 1.5
+      }
+    },
+    {
+      "id": "H",
+      "category": "extra_legroom",
+      "seatCount": 16,
+      "floorElevation": 1.75,
+      "z": 14.4,
+      "seatIds": [
+        "H16",
+        "H15",
+        "H14",
+        "H13",
+        "H12",
+        "H11",
+        "H10",
+        "H9",
+        "H8",
+        "H7",
+        "H6",
+        "H5",
+        "H4",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "blocks": [
+        8,
+        8
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 13.525,
+        "zMax": 15.25,
+        "topY": 1.75
+      }
+    },
+    {
+      "id": "J",
+      "category": "prime",
+      "seatCount": 16,
+      "floorElevation": 2.0,
+      "z": 16.1,
+      "seatIds": [
+        "J16",
+        "J15",
+        "J14",
+        "J13",
+        "J12",
+        "J11",
+        "J10",
+        "J9",
+        "J8",
+        "J7",
+        "J6",
+        "J5",
+        "J4",
+        "J3",
+        "J2",
+        "J1"
+      ],
+      "blocks": [
+        8,
+        8
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 15.25,
+        "zMax": 16.65,
+        "topY": 2.0
+      }
+    },
+    {
+      "id": "K",
+      "category": "prime",
+      "seatCount": 16,
+      "floorElevation": 2.25,
+      "z": 17.2,
+      "seatIds": [
+        "K16",
+        "K15",
+        "K14",
+        "K13",
+        "K12",
+        "K11",
+        "K10",
+        "K9",
+        "K8",
+        "K7",
+        "K6",
+        "K5",
+        "K4",
+        "K3",
+        "K2",
+        "K1"
+      ],
+      "blocks": [
+        8,
+        8
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 16.65,
+        "zMax": 17.75,
+        "topY": 2.25
+      }
+    },
+    {
+      "id": "L",
+      "category": "prime",
+      "seatCount": 16,
+      "floorElevation": 2.5,
+      "z": 18.3,
+      "seatIds": [
+        "L16",
+        "L15",
+        "L14",
+        "L13",
+        "L12",
+        "L11",
+        "L10",
+        "L9",
+        "L8",
+        "L7",
+        "L6",
+        "L5",
+        "L4",
+        "L3",
+        "L2",
+        "L1"
+      ],
+      "blocks": [
+        8,
+        8
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 17.75,
+        "zMax": 18.85,
+        "topY": 2.5
+      }
+    },
+    {
+      "id": "M",
+      "category": "prime",
+      "seatCount": 16,
+      "floorElevation": 2.75,
+      "z": 19.4,
+      "seatIds": [
+        "M16",
+        "M15",
+        "M14",
+        "M13",
+        "M12",
+        "M11",
+        "M10",
+        "M9",
+        "M8",
+        "M7",
+        "M6",
+        "M5",
+        "M4",
+        "M3",
+        "M2",
+        "M1"
+      ],
+      "blocks": [
+        8,
+        8
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 18.85,
+        "zMax": 20.35,
+        "topY": 2.75
+      }
+    },
+    {
+      "id": "N",
+      "category": "recliner",
+      "seatCount": 15,
+      "floorElevation": 3.0,
+      "z": 21.3,
+      "seatIds": [
+        "N-slot-01",
+        "N-slot-02",
+        "N-slot-03",
+        "N-slot-04",
+        "N-slot-05",
+        "N-slot-06",
+        "N-slot-07",
+        "N-slot-08",
+        "N-slot-09",
+        "N-slot-10",
+        "N-slot-11",
+        "N-slot-12",
+        "N-slot-13",
+        "N-slot-14",
+        "N-slot-15"
+      ],
+      "blocks": [
+        15
+      ],
+      "platform": {
+        "xMin": -7.5,
+        "xMax": 7.5,
+        "zMin": 20.35,
+        "zMax": 24,
+        "topY": 3.0
+      }
+    }
+  ],
+  "seats": [
+    {
+      "id": "A13",
+      "row": "A",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A12",
+      "row": "A",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A11",
+      "row": "A",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A10",
+      "row": "A",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A9",
+      "row": "A",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.6,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A8",
+      "row": "A",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A7",
+      "row": "A",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -1.4,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A6",
+      "row": "A",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -0.8,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A5",
+      "row": "A",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.2,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A4",
+      "row": "A",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.8,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A3",
+      "row": "A",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A2",
+      "row": "A",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "A1",
+      "row": "A",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 0.0,
+        "z": 5.5
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 1.15,
+        "z": 5.5
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B13",
+      "row": "B",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B12",
+      "row": "B",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B11",
+      "row": "B",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B10",
+      "row": "B",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B9",
+      "row": "B",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "classic",
+      "snapshotStatus": "selected",
+      "position": {
+        "x": -2.6,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B8",
+      "row": "B",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.0,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B7",
+      "row": "B",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -1.4,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B6",
+      "row": "B",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "classic",
+      "snapshotStatus": "selected",
+      "position": {
+        "x": -0.8,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B5",
+      "row": "B",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.2,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B4",
+      "row": "B",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.8,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B3",
+      "row": "B",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B2",
+      "row": "B",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "B1",
+      "row": "B",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 0.25,
+        "z": 6.6
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 1.4,
+        "z": 6.6
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C13",
+      "row": "C",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C12",
+      "row": "C",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C11",
+      "row": "C",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C10",
+      "row": "C",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C9",
+      "row": "C",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.6,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C8",
+      "row": "C",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.0,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C7",
+      "row": "C",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -1.4,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C6",
+      "row": "C",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -0.8,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C5",
+      "row": "C",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.2,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C4",
+      "row": "C",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.8,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C3",
+      "row": "C",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C2",
+      "row": "C",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "C1",
+      "row": "C",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "classic",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 0.5,
+        "z": 7.7
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 1.65,
+        "z": 7.7
+      },
+      "priceBeforeGST": 313.56,
+      "height": 1.05
+    },
+    {
+      "id": "D13",
+      "row": "D",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D12",
+      "row": "D",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D11",
+      "row": "D",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D10",
+      "row": "D",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D9",
+      "row": "D",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.6,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D8",
+      "row": "D",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.0,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D7",
+      "row": "D",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -1.4,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D6",
+      "row": "D",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -0.8,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D5",
+      "row": "D",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.2,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D4",
+      "row": "D",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.8,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D3",
+      "row": "D",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D2",
+      "row": "D",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "D1",
+      "row": "D",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 0.75,
+        "z": 9.35
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 1.9,
+        "z": 9.35
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E13",
+      "row": "E",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E12",
+      "row": "E",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E11",
+      "row": "E",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E10",
+      "row": "E",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E9",
+      "row": "E",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.6,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E8",
+      "row": "E",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.0,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E7",
+      "row": "E",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -1.4,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E6",
+      "row": "E",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -0.8,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E5",
+      "row": "E",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E4",
+      "row": "E",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 1.8,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E3",
+      "row": "E",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E2",
+      "row": "E",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "E1",
+      "row": "E",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 1.0,
+        "z": 10.45
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 2.15,
+        "z": 10.45
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F13",
+      "row": "F",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F12",
+      "row": "F",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F11",
+      "row": "F",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F10",
+      "row": "F",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F9",
+      "row": "F",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F8",
+      "row": "F",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F7",
+      "row": "F",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F6",
+      "row": "F",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F5",
+      "row": "F",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F4",
+      "row": "F",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F3",
+      "row": "F",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F2",
+      "row": "F",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "F1",
+      "row": "F",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 1.25,
+        "z": 11.55
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 2.4,
+        "z": 11.55
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G13",
+      "row": "G",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G12",
+      "row": "G",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G11",
+      "row": "G",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G10",
+      "row": "G",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.2,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G9",
+      "row": "G",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G8",
+      "row": "G",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G7",
+      "row": "G",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G6",
+      "row": "G",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G5",
+      "row": "G",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G4",
+      "row": "G",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G3",
+      "row": "G",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 2.4,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G2",
+      "row": "G",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.0,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "G1",
+      "row": "G",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.6,
+        "y": 1.5,
+        "z": 12.65
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 2.65,
+        "z": 12.65
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "H16",
+      "row": "H",
+      "seatNumber": 16,
+      "visualIndexLeftToRight": 1,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -5.0,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H15",
+      "row": "H",
+      "seatNumber": 15,
+      "visualIndexLeftToRight": 2,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -4.4,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H14",
+      "row": "H",
+      "seatNumber": 14,
+      "visualIndexLeftToRight": 3,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.8,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H13",
+      "row": "H",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 4,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.2,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H12",
+      "row": "H",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 5,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H11",
+      "row": "H",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 6,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H10",
+      "row": "H",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 7,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H9",
+      "row": "H",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 8,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H8",
+      "row": "H",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 9,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H7",
+      "row": "H",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 10,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H6",
+      "row": "H",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 11,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 2.4,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H5",
+      "row": "H",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 12,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.0,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H4",
+      "row": "H",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 13,
+      "category": "extra_legroom",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.6,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H3",
+      "row": "H",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 14,
+      "category": "extra_legroom",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.2,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.2,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H2",
+      "row": "H",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 15,
+      "category": "extra_legroom",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.8,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.8,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "H1",
+      "row": "H",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 16,
+      "category": "extra_legroom",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 5.4,
+        "y": 1.75,
+        "z": 14.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 5.4,
+        "y": 2.9,
+        "z": 14.4
+      },
+      "priceBeforeGST": 381.36,
+      "height": 1.05
+    },
+    {
+      "id": "J16",
+      "row": "J",
+      "seatNumber": 16,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -5.0,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J15",
+      "row": "J",
+      "seatNumber": 15,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -4.4,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J14",
+      "row": "J",
+      "seatNumber": 14,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.8,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J13",
+      "row": "J",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.2,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J12",
+      "row": "J",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J11",
+      "row": "J",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J10",
+      "row": "J",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J9",
+      "row": "J",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J8",
+      "row": "J",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J7",
+      "row": "J",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J6",
+      "row": "J",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 2.4,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J5",
+      "row": "J",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.0,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J4",
+      "row": "J",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.6,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J3",
+      "row": "J",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 14,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 4.2,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.2,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J2",
+      "row": "J",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 15,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 4.8,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.8,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "J1",
+      "row": "J",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 16,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 5.4,
+        "y": 2.0,
+        "z": 16.1
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 5.4,
+        "y": 3.15,
+        "z": 16.1
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K16",
+      "row": "K",
+      "seatNumber": 16,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K15",
+      "row": "K",
+      "seatNumber": 15,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K14",
+      "row": "K",
+      "seatNumber": 14,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.8,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K13",
+      "row": "K",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.2,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K12",
+      "row": "K",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K11",
+      "row": "K",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K10",
+      "row": "K",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K9",
+      "row": "K",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K8",
+      "row": "K",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K7",
+      "row": "K",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K6",
+      "row": "K",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 2.4,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K5",
+      "row": "K",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.0,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K4",
+      "row": "K",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.6,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K3",
+      "row": "K",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 14,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 4.2,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.2,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K2",
+      "row": "K",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 15,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 4.8,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.8,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "K1",
+      "row": "K",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 16,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 5.4,
+        "y": 2.25,
+        "z": 17.2
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 5.4,
+        "y": 3.4,
+        "z": 17.2
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L16",
+      "row": "L",
+      "seatNumber": 16,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -5.0,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L15",
+      "row": "L",
+      "seatNumber": 15,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.4,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L14",
+      "row": "L",
+      "seatNumber": 14,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.8,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L13",
+      "row": "L",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.2,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L12",
+      "row": "L",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L11",
+      "row": "L",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L10",
+      "row": "L",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L9",
+      "row": "L",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L8",
+      "row": "L",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L7",
+      "row": "L",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L6",
+      "row": "L",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 2.4,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L5",
+      "row": "L",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.0,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L4",
+      "row": "L",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.6,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L3",
+      "row": "L",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 14,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 4.2,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.2,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L2",
+      "row": "L",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 15,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.8,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.8,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "L1",
+      "row": "L",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 16,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 5.4,
+        "y": 2.5,
+        "z": 18.3
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 5.4,
+        "y": 3.65,
+        "z": 18.3
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M16",
+      "row": "M",
+      "seatNumber": 16,
+      "visualIndexLeftToRight": 1,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -5.0,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -5.0,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M15",
+      "row": "M",
+      "seatNumber": 15,
+      "visualIndexLeftToRight": 2,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -4.4,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -4.4,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M14",
+      "row": "M",
+      "seatNumber": 14,
+      "visualIndexLeftToRight": 3,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.8,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.8,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M13",
+      "row": "M",
+      "seatNumber": 13,
+      "visualIndexLeftToRight": 4,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -3.2,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M12",
+      "row": "M",
+      "seatNumber": 12,
+      "visualIndexLeftToRight": 5,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.6,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.6,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M11",
+      "row": "M",
+      "seatNumber": 11,
+      "visualIndexLeftToRight": 6,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -2.0,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -2.0,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M10",
+      "row": "M",
+      "seatNumber": 10,
+      "visualIndexLeftToRight": 7,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.4,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -1.4,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M9",
+      "row": "M",
+      "seatNumber": 9,
+      "visualIndexLeftToRight": 8,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M8",
+      "row": "M",
+      "seatNumber": 8,
+      "visualIndexLeftToRight": 9,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.2,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.2,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M7",
+      "row": "M",
+      "seatNumber": 7,
+      "visualIndexLeftToRight": 10,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.8,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 1.8,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M6",
+      "row": "M",
+      "seatNumber": 6,
+      "visualIndexLeftToRight": 11,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 2.4,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M5",
+      "row": "M",
+      "seatNumber": 5,
+      "visualIndexLeftToRight": 12,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.0,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.0,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M4",
+      "row": "M",
+      "seatNumber": 4,
+      "visualIndexLeftToRight": 13,
+      "category": "prime",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 3.6,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 3.6,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M3",
+      "row": "M",
+      "seatNumber": 3,
+      "visualIndexLeftToRight": 14,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.2,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.2,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M2",
+      "row": "M",
+      "seatNumber": 2,
+      "visualIndexLeftToRight": 15,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.8,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 4.8,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "M1",
+      "row": "M",
+      "seatNumber": 1,
+      "visualIndexLeftToRight": 16,
+      "category": "prime",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 5.4,
+        "y": 2.75,
+        "z": 19.4
+      },
+      "yawRadians": 0,
+      "width": 0.55,
+      "depth": 0.65,
+      "eyePosition": {
+        "x": 5.4,
+        "y": 3.9,
+        "z": 19.4
+      },
+      "priceBeforeGST": 355.92,
+      "height": 1.05
+    },
+    {
+      "id": "N-slot-01",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 1,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -5.6,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -5.6,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-02",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 2,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -4.8,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -4.8,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-03",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 3,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -4.0,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -4.0,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-04",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 4,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -3.2,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -3.2,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-05",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 5,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": -2.4,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -2.4,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-06",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 6,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -1.6,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -1.6,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-07",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 7,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": -0.8,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": -0.8,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-08",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 8,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 0.0,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 0.0,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-09",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 9,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 0.8,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 0.8,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-10",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 10,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 1.6,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 1.6,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-11",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 11,
+      "category": "recliner",
+      "snapshotStatus": "occupied",
+      "position": {
+        "x": 2.4,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 2.4,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-12",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 12,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 3.2,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 3.2,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-13",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 13,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.0,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 4.0,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-14",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 14,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 4.8,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 4.8,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    },
+    {
+      "id": "N-slot-15",
+      "row": "N",
+      "seatNumber": null,
+      "visualIndexLeftToRight": 15,
+      "category": "recliner",
+      "snapshotStatus": "available",
+      "position": {
+        "x": 5.6,
+        "y": 3.0,
+        "z": 21.3
+      },
+      "yawRadians": 0,
+      "width": 0.75,
+      "depth": 1.2,
+      "eyePosition": {
+        "x": 5.6,
+        "y": 4.15,
+        "z": 21.3
+      },
+      "priceBeforeGST": 610.16,
+      "height": 1.1
+    }
+  ],
+  "seatCount": 186,
+  "snapshotCounts": {
+    "available": 96,
+    "selected": 2,
+    "occupied": 88
+  }
+}

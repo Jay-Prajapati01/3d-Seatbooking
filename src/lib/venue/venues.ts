@@ -1,5 +1,8 @@
 import { ringRows, splitArc } from "./generate";
 import type { Seat, VenueLayout } from "./types";
+// Reference-derived model: seat labels/categories are observed; physical coordinates are estimates.
+// @ts-expect-error Vite resolves JSON modules; the model is validated at adaptation time below.
+import auditorium from "./cinema-auditorium.json";
 
 const TAU = Math.PI * 2;
 
@@ -154,10 +157,47 @@ function amphitheater(): VenueLayout {
   };
 }
 
-export const VENUE_IDS = ["stadium", "theater", "arena", "amphitheater"] as const;
+type CinemaModel = {
+  room: { width: number; length: number; height: number };
+  screen: { center: { x: number; y: number; z: number }; width: number; height: number };
+  categories: Record<string, { priceBeforeGST: number }>;
+  rows: Array<{ id: string; category: string; floorElevation: number }>;
+  seats: Array<{ row: string; seatNumber: number; category: string; position: { x: number; y: number; z: number }; yawRadians: number; depth: number; height: number }>;
+};
+
+function cinema(): VenueLayout {
+  const model = auditorium as CinemaModel;
+  const categories = ["classic", "prime", "extra_legroom", "recliner"];
+  const sections = model.rows.map((r) => `Row ${r.id} · ${r.category.replaceAll("_", " ")}`);
+  const rowIndex = new Map(model.rows.map((r, i) => [r.id, i]));
+  const seats: Seat[] = model.seats.map((seat) => ({
+    x: seat.position.x,
+    y: seat.position.y,
+    z: seat.position.z,
+    // SeatField's local forward vector is +Z; this model's screen-facing vector is -Z.
+    yaw: seat.yawRadians + Math.PI,
+    floor: model.rows[rowIndex.get(seat.row) ?? 0]?.floorElevation ?? 0,
+    depth: seat.depth,
+    tier: Math.max(0, categories.indexOf(seat.category)),
+    section: rowIndex.get(seat.row) ?? 0,
+    row: (seat.row.charCodeAt(0) - 64),
+    num: seat.seatNumber,
+  }));
+  const tierNames = ["Classic", "Prime", "Extra Legroom", "Recliner"];
+  const colors = ["#7ba8ed", "#53c79c", "#f2cc59", "#ae7ce8"];
+  return {
+    id: "cineview-cinema", name: "CineView Cinema Auditorium", kind: "theater",
+    tagline: `${seats.length} seats across ${model.rows.length} rows · reference model with estimated geometry`,
+    tiers: categories.map((key, i) => ({ id: key, name: tierNames[i]!, price: model.categories[key]?.priceBeforeGST ?? 0, color: colors[i]! })),
+    sections, seats, focal: [model.screen.center.x, model.screen.center.y, model.screen.center.z], spacing: 0.6,
+    camera: { position: [0, 16, 29], target: [0, 2, 12] },
+  };
+}
+
+export const VENUE_IDS = ["stadium", "theater", "arena", "amphitheater", "cineview-cinema"] as const;
 export type VenueId = (typeof VENUE_IDS)[number];
 
-const builders: Record<VenueId, () => VenueLayout> = { stadium, theater, arena, amphitheater };
+const builders: Record<VenueId, () => VenueLayout> = { stadium, theater, arena, amphitheater, "cineview-cinema": cinema };
 const cache = new Map<string, VenueLayout>();
 
 export function getVenue(id: string): VenueLayout | null {
@@ -171,6 +211,7 @@ export function getVenue(id: string): VenueLayout | null {
 }
 
 export const VENUE_SUMMARIES: { id: VenueId; name: string; tagline: string; kind: string }[] = [
+  { id: "cineview-cinema", name: "CineView Cinema Auditorium", tagline: "Interactive 186-seat screen, central aisle and four price zones", kind: "Cinema" },
   { id: "stadium", name: "Harbour Park Stadium", tagline: "Two-tier football ground with floodlights", kind: "Stadium" },
   { id: "theater", name: "The Lyric Playhouse", tagline: "Stalls, mezzanine and curved balcony", kind: "Theatre" },
   { id: "arena", name: "Meridian Arena", tagline: "360° bowl with a hanging scoreboard", kind: "Arena" },

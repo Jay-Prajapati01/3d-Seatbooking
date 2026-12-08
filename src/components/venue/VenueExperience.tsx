@@ -14,7 +14,8 @@ import type { VenueLayout } from "@/lib/venue/types";
 export function seatLabel(v: VenueLayout, i: number) {
   const s = v.seats[i];
   if (!s) return "";
-  return `Sec ${v.sections[s.section] ?? "?"} · Row ${s.row} · Seat ${s.num}`;
+  const row = v.id === "cineview-cinema" ? String.fromCharCode(64 + s.row) : String(s.row);
+  return `Row ${row} · Seat ${s.num}`;
 }
 
 export function VenueExperience({ venue }: { venue: VenueLayout }) {

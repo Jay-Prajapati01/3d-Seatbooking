@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { cn } from "@/lib/utils";
 import { useHistory } from "@/hooks/use-history";
 import {
-  BLOCK_DEFAULTS, BLOCK_TYPES, blankDoc, normDeg, rotateSection, buildSeats, checkUpload, makeBlock, makeSection, newId, parseDoc,
+  BLOCK_DEFAULTS, BLOCK_TYPES, blankDoc, normDeg, rotateSection, buildSeats, checkUpload, checkUploadContent, makeBlock, makeSection, newId, parseDoc,
   type BlockType, type BlueprintDoc, type Pt,
 } from "@/lib/venue/blueprint";
 import { Editor2D, updateEl, type Tool } from "@/components/studio/Editor2D";
@@ -94,7 +94,8 @@ export function VenueStudio() {
 
   // restore the last session, then autosave
   useEffect(() => {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw: string | null = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch { /* private browsing */ }
     const d = raw ? parseDoc(raw) : null;
     if (d) h.reset(d);
     loaded.current = true;
@@ -175,11 +176,11 @@ export function VenueStudio() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [undo, redo, commit, selected, el, duplicate, del]);
 
-  const onUpload = (f: File | undefined) => {
+  const onUpload = async (f: File | undefined) => {
     if (!f) return;
-    const err = checkUpload(f);
+    const err = await checkUploadContent(f);
     if (err) {
       setUploadErr(err);
       return;
@@ -251,7 +252,8 @@ export function VenueStudio() {
     const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `${doc.name.replace(/[^\w-]+/g, "-").toLowerCase() || "venue"}.tessera.json`;
+    const ts = new Date().toISOString().slice(0, 10);
+    a.download = `${doc.name.replace(/[^\w-]+/g, "-").toLowerCase() || "venue"}-${ts}.tessera.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   };

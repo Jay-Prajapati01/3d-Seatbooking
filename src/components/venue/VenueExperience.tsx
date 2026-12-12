@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Component, useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ErrorInfo, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Canvas } from "@react-three/fiber";
 import { ArrowLeft, Eye, Moon, Orbit, Radio, Sun } from "lucide-react";
@@ -11,6 +11,24 @@ import { SelectionTray, type TrayItem } from "./SelectionTray";
 import { AVAILABLE, BookingStore, HELD, MINE, SOLD, mulberry32 } from "@/lib/venue/booking";
 import type { VenueLayout } from "@/lib/venue/types";
 
+class CanvasErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  override state: { error: Error | null } = { error: null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  override componentDidCatch(error: Error, info: ErrorInfo) { console.error("3D render failed:", error, info); }
+  override render() {
+    if (this.state.error) return (
+      <div className="flex h-full items-center justify-center bg-background p-8 text-center">
+        <div>
+          <p className="text-lg font-semibold">3D view could not load</p>
+          <p className="mt-2 text-sm text-muted-foreground">{this.state.error.message}</p>
+          <Button className="mt-4" onClick={() => this.setState({ error: null })}>Try again</Button>
+        </div>
+      </div>
+    );
+    return this.props.children;
+  }
+}
+
 export function seatLabel(v: VenueLayout, i: number) {
   const s = v.seats[i];
   if (!s) return "";
@@ -21,6 +39,7 @@ export function seatLabel(v: VenueLayout, i: number) {
 export function VenueExperience({ venue }: { venue: VenueLayout }) {
   const isCinema = venue.id === "cineview-cinema";
   const store = useMemo(() => new BookingStore(venue.seats.length, isCinema ? 0.48 : 0.34, venue.id.length * 31), [venue, isCinema]);
+  useEffect(() => () => store.destroy(), [store]);
   const version = useSyncExternalStore(store.subscribe, store.getVersion, store.getVersion);
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
@@ -90,12 +109,11 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
 
   const sectionLabel = useCallback((i: number) => `Section ${venue.sections[venue.seats[i]?.section ?? 0] ?? ""}`, [venue]);
 
-  // simulated other guests
+  // simulated other guests (pauses on tab hidden)
   useEffect(() => {
     if (isCinema) return;
     const rnd = mulberry32(99);
-    const t = setInterval(() => store.simulate(rnd, sectionLabel), 1400);
-    return () => clearInterval(t);
+    return store.startSimulation(rnd, sectionLabel, 1400);
   }, [store, sectionLabel, isCinema]);
 
   // hold timer
@@ -148,6 +166,7 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
 
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-background" data-scene-ready={ready ? "" : undefined}>
+      <CanvasErrorBoundary>
       <Canvas
         className="touch-none"
         camera={{ fov: 50, near: 0.1, far: 1200, position: venue.camera.position }}
@@ -173,6 +192,7 @@ export function VenueExperience({ venue }: { venue: VenueLayout }) {
         />
         <CameraRig mode={mode} seat={focusSeat} focal={venue.focal} home={venue.camera} flyTo={flyTo} maxDistance={isCinema ? 75 : 320} />
       </Canvas>
+      </CanvasErrorBoundary>
 
       {/* top bar */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-3 p-3 sm:p-4">
@@ -331,6 +351,9 @@ function SectionPanel({
     }
     return [...m.entries()].sort((a, b) => a[0] - b[0]);
   }, [seats, venue]);
+  const [showAll, setShowAll] = useState(false);
+  const MAX_VISIBLE = 30;
+  const visibleRows = showAll ? rows : rows.slice(0, MAX_VISIBLE);
   const open = seats.filter((i) => status[i] === AVAILABLE).length;
   void version;
   const tierIds = [...new Set(seats.map((i) => venue.seats[i]!.tier))];
@@ -346,7 +369,7 @@ function SectionPanel({
         <Button size="sm" variant="ghost" onClick={onClose}>Back</Button>
       </div>
       <div className="min-h-0 space-y-2 overflow-y-auto p-3" onMouseLeave={() => onHover(null)}>
-        {rows.map(([row, idx]) => (
+        {visibleRows.map(([row, idx]) => (
           <div key={row} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2">
             <button
               type="button"
@@ -386,6 +409,11 @@ function SectionPanel({
             </div>
           </div>
         ))}
+        {!showAll && rows.length > MAX_VISIBLE && (
+          <button type="button" onClick={() => setShowAll(true)} className="w-full rounded py-1 text-xs text-primary hover:bg-accent">
+            Show all {rows.length} rows
+          </button>
+        )}
       </div>
     </div>
   );

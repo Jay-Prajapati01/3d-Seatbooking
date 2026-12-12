@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { courtTexture, noiseTexture, pitchTexture } from "./textures";
@@ -7,6 +7,7 @@ export type Lighting = "day" | "night";
 
 function Ground({ size, base, spot, y = -0.02 }: { size: number; base: string; spot: string; y?: number }) {
   const tex = useMemo(() => noiseTexture(base, spot, size / 8), [base, spot, size]);
+  useEffect(() => () => tex.dispose(), [tex]);
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={y} receiveShadow>
       <planeGeometry args={[size, size]} />
@@ -27,6 +28,7 @@ function Env({ warm = false }: { warm?: boolean }) {
 
 export function StadiumScene({ lighting }: { lighting: Lighting }) {
   const pitch = useMemo(() => pitchTexture(), []);
+  useEffect(() => () => pitch.dispose(), [pitch]);
   const night = lighting === "night";
   const towers: [number, number][] = [[-98, -80], [98, -80], [-98, 80], [98, 80]];
   return (
@@ -123,6 +125,7 @@ function Parapet({ cz, r, w, y }: { cz: number; r: number; w: number; y: number 
 
 export function TheaterScene() {
   const wood = useMemo(() => noiseTexture("#3a2618", "#120a05", 10), []);
+  useEffect(() => () => wood.dispose(), [wood]);
   return (
     <>
       <color attach="background" args={["#120c0e"]} />
@@ -226,6 +229,7 @@ export function CinemaRoomScene() {
 
 export function ArenaScene() {
   const court = useMemo(() => courtTexture(), []);
+  useEffect(() => () => court.dispose(), [court]);
   return (
     <>
       <color attach="background" args={["#0d0f14"]} />

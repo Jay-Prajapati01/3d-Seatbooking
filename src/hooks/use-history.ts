@@ -8,14 +8,14 @@ export function useHistory<T>(init: () => T) {
   const commit = useCallback((next: T | ((p: T) => T)) => {
     setH((s) => {
       const v = typeof next === "function" ? (next as (p: T) => T)(s.present) : next;
-      return { past: [...s.past, s.present].slice(-100), present: v, future: [] };
+      return { past: [...s.past, s.present].slice(-50), present: v, future: [] };
     });
   }, []);
   const replace = useCallback((next: T | ((p: T) => T)) => {
     setH((s) => ({ ...s, present: typeof next === "function" ? (next as (p: T) => T)(s.present) : next }));
   }, []);
   const checkpoint = useCallback(() => {
-    setH((s) => ({ past: [...s.past, s.present].slice(-100), present: s.present, future: [] }));
+    setH((s) => ({ past: [...s.past, s.present].slice(-50), present: s.present, future: [] }));
   }, []);
   const undo = useCallback(() => {
     setH((s) => {

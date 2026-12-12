@@ -45,6 +45,13 @@ export function SeatField({
   const riserRef = useRef<THREE.InstancedMesh>(null);
   const geo = useMemo(() => seatGeometry(spacing), [spacing]);
   const box = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
+
+  useEffect(() => {
+    return () => {
+      geo.dispose();
+      box.dispose();
+    };
+  }, [geo, box]);
   const tierColors = useMemo(() => tiers.map((t) => new THREE.Color(t.color)), [tiers]);
   const count = seats.length;
 
@@ -112,7 +119,26 @@ export function SeatField({
   );
 }
 
-/** Ray-to-point picking over a flat Float32Array: far cheaper than mesh raycasts on 40k instances. */
+type SpatialGrid = { cells: Map<number, number[]>; cellSize: number; toKey: (x: number, z: number) => number };
+
+function buildSpatialGrid(pts: Float32Array, cellSize = 2): SpatialGrid {
+  const cells = new Map<number, number[]>();
+  const n = pts.length / 3;
+  const toKey = (x: number, z: number) => {
+    const cx = Math.floor(x / cellSize);
+    const cz = Math.floor(z / cellSize);
+    return cx * 100003 + cz;
+  };
+  for (let i = 0; i < n; i++) {
+    const key = toKey(pts[i * 3]!, pts[i * 3 + 2]!);
+    const cell = cells.get(key);
+    if (cell) cell.push(i);
+    else cells.set(key, [i]);
+  }
+  return { cells, cellSize, toKey };
+}
+
+/** Ray-to-point picking using a spatial grid: O(1) average instead of O(n) per query. */
 function SeatPicker({
   seats, onHover, onPick,
 }: { seats: Seat[]; onHover?: ((i: number | null) => void) | undefined; onPick?: ((i: number) => void) | undefined }) {
@@ -126,6 +152,7 @@ function SeatPicker({
     });
     return a;
   }, [seats]);
+  const grid = useMemo(() => buildSpatialGrid(pts), [pts]);
   const cbs = useRef({ onHover, onPick });
   cbs.current = { onHover, onPick };
 
@@ -147,17 +174,34 @@ function SeatPicker({
       const R2 = 0.34 * 0.34;
       let best = -1;
       let bestT = Infinity;
-      const n = pts.length / 3;
-      for (let i = 0; i < n; i++) {
-        const px = pts[i * 3]! - o.x;
-        const py = pts[i * 3 + 1]! - o.y;
-        const pz = pts[i * 3 + 2]! - o.z;
-        const t = px * d.x + py * d.y + pz * d.z;
-        if (t <= 0 || t >= bestT) continue;
-        const d2 = px * px + py * py + pz * pz - t * t;
-        if (d2 < R2) {
-          best = i;
-          bestT = t;
+
+      // estimate where the ray hits a horizontal plane at avg seat height
+      const avgY = seats.length > 0 ? (seats[0]!.y + 0.55) : 1;
+      const tPlane = d.y !== 0 ? (avgY - o.y) / d.y : 100;
+      const hitX = o.x + d.x * Math.max(tPlane, 0);
+      const hitZ = o.z + d.z * Math.max(tPlane, 0);
+      const cs = grid.cellSize;
+
+      // check a 5x5 neighborhood of grid cells around the hit point
+      const cx = Math.floor(hitX / cs);
+      const cz = Math.floor(hitZ / cs);
+      for (let dx = -2; dx <= 2; dx++) {
+        for (let dz = -2; dz <= 2; dz++) {
+          const key = (cx + dx) * 100003 + (cz + dz);
+          const cell = grid.cells.get(key);
+          if (!cell) continue;
+          for (const i of cell) {
+            const px = pts[i * 3]! - o.x;
+            const py = pts[i * 3 + 1]! - o.y;
+            const pz = pts[i * 3 + 2]! - o.z;
+            const t = px * d.x + py * d.y + pz * d.z;
+            if (t <= 0 || t >= bestT) continue;
+            const d2 = px * px + py * py + pz * pz - t * t;
+            if (d2 < R2) {
+              best = i;
+              bestT = t;
+            }
+          }
         }
       }
       return best >= 0 ? best : null;

@@ -2,6 +2,8 @@
 
 This folder contains development notes for CineView, the 3D seat booking project.
 
+The full registry, with IDs and status, is in [index.md](index.md) (longer descriptions in [detailed_index.md](detailed_index.md)).
+
 ## Contents
 
 - [Routing conventions](routing.md): how routes are organized and generated.

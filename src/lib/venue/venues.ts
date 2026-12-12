@@ -1,8 +1,7 @@
 import { ringRows, splitArc } from "./generate";
 import type { Seat, VenueLayout } from "./types";
 // Reference-derived model: seat labels/categories are observed; physical coordinates are estimates.
-// @ts-expect-error Vite resolves JSON modules; the model is validated at adaptation time below.
-import auditorium from "./cinema-auditorium.json";
+import auditorium from "./cinema-auditorium.json" with { type: "json" };
 
 const TAU = Math.PI * 2;
 
@@ -198,6 +197,7 @@ export const VENUE_IDS = ["stadium", "theater", "arena", "amphitheater", "cinevi
 export type VenueId = (typeof VENUE_IDS)[number];
 
 const builders: Record<VenueId, () => VenueLayout> = { stadium, theater, arena, amphitheater, "cineview-cinema": cinema };
+const MAX_CACHE = 3;
 const cache = new Map<string, VenueLayout>();
 
 export function getVenue(id: string): VenueLayout | null {
@@ -205,9 +205,17 @@ export function getVenue(id: string): VenueLayout | null {
   let v = cache.get(id);
   if (!v) {
     v = builders[id as VenueId]();
+    if (cache.size >= MAX_CACHE) {
+      const oldest = cache.keys().next().value!;
+      cache.delete(oldest);
+    }
     cache.set(id, v);
   }
   return v;
+}
+
+export function clearVenueCache() {
+  cache.clear();
 }
 
 export const VENUE_SUMMARIES: { id: VenueId; name: string; tagline: string; kind: string }[] = [

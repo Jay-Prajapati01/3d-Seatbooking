@@ -1,3 +1,6 @@
+## Documentation rules
+- Every feature or fix gets a doc in `docs/` (copy `docs/_DOC_TEMPLATE.md`); in the same change update its row and revision log in `docs/index.md` and its entry in `docs/detailed_index.md`. Why: the index stays the one trustworthy map of the docs.
+
 ## Project rules
 - 3D uses React Three Fiber (fiber 9 / drei 10); every route that mounts a `<Canvas>` sets `ssr: false`. Why: three.js needs the browser.
 - Venue geometry and booking rules live in plain TS under `src/lib/venue/` (no React/three imports); components only draw them. Why: rules stay testable (`src/test/booking.test.ts`).

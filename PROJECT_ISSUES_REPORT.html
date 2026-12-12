@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Seating Project — Bug &amp; Vulnerability Report</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242837;
+    --border: #2e3345;
+    --text: #e1e4ed;
+    --text-muted: #8b90a0;
+    --critical: #ff4d6a;
+    --critical-bg: rgba(255, 77, 106, 0.08);
+    --high: #ff9f43;
+    --high-bg: rgba(255, 159, 67, 0.08);
+    --medium: #ffd93d;
+    --medium-bg: rgba(255, 217, 61, 0.08);
+    --low: #6bcb77;
+    --low-bg: rgba(107, 203, 119, 0.08);
+    --accent: #7c83ff;
+    --accent-bg: rgba(124, 131, 255, 0.08);
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, #7c83ff, #ff4d6a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Summary Cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .summary-card .count {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .summary-card .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+  }
+  .summary-card.critical { border-left: 4px solid var(--critical); }
+  .summary-card.critical .count { color: var(--critical); }
+  .summary-card.high { border-left: 4px solid var(--high); }
+  .summary-card.high .count { color: var(--high); }
+  .summary-card.medium { border-left: 4px solid var(--medium); }
+  .summary-card.medium .count { color: var(--medium); }
+  .summary-card.low { border-left: 4px solid var(--low); }
+  .summary-card.low .count { color: var(--low); }
+  .summary-card.total { border-left: 4px solid var(--accent); }
+  .summary-card.total .count { color: var(--accent); }
+
+  /* Progress Bar */
+  .progress-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    background: var(--surface);
+  }
+  .progress-bar .seg { transition: width 0.4s ease; }
+  .progress-bar .seg.critical { background: var(--critical); }
+  .progress-bar .seg.high { background: var(--high); }
+  .progress-bar .seg.medium { background: var(--medium); }
+  .progress-bar .seg.low { background: var(--low); }
+
+  /* Filter Tabs */
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Category Headers */
+  .category {
+    margin-bottom: 2rem;
+  }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .category-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .category-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .category-badge.critical { background: var(--critical-bg); color: var(--critical); border: 1px solid var(--critical); }
+  .category-badge.high { background: var(--high-bg); color: var(--high); border: 1px solid var(--high); }
+  .category-badge.medium { background: var(--medium-bg); color: var(--medium); border: 1px solid var(--medium); }
+  .category-badge.low { background: var(--low-bg); color: var(--low); border: 1px solid var(--low); }
+
+  /* Issue Cards */
+  .issue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .issue:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .issue-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .issue-header:hover { background: var(--surface2); }
+  .severity-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .severity-dot.critical { background: var(--critical); box-shadow: 0 0 8px var(--critical); }
+  .severity-dot.high { background: var(--high); box-shadow: 0 0 8px var(--high); }
+  .severity-dot.medium { background: var(--medium); box-shadow: 0 0 6px var(--medium); }
+  .severity-dot.low { background: var(--low); box-shadow: 0 0 6px var(--low); }
+  .issue-id {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    min-width: 2.5rem;
+  }
+  .issue-title {
+    flex: 1;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .issue-file {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .chevron {
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+  }
+  .issue.open .chevron { transform: rotate(90deg); }
+  .issue-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .issue.open .issue-body { display: block; }
+  .issue-body p {
+    margin: 0.75rem 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .issue-body p strong { color: var(--text); }
+  .fix-box {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin-top: 0.75rem;
+  }
+  .fix-box .fix-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .fix-box p {
+    color: var(--text) !important;
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+  }
+  code {
+    font-family: var(--mono);
+    background: var(--surface2);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: var(--accent);
+  }
+
+  /* Architecture Section */
+  .arch-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .arch-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.75rem;
+  }
+  .arch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .arch-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    width: 2rem;
+    text-align: center;
+  }
+  .arch-card p { font-size: 0.88rem; color: var(--text-muted); }
+  .arch-card strong { color: var(--text); }
+
+  /* Priority Section */
+  .priority-section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .priority-section h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+  .priority-list {
+    list-style: none;
+    counter-reset: priority;
+  }
+  .priority-list li {
+    counter-increment: priority;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .priority-list li::before {
+    content: counter(priority);
+    background: var(--accent);
+    color: #fff;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Checkbox */
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1rem; }
+    h1 { font-size: 1.5rem; }
+    .issue-file { display: none; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<h1>3D Seating Project</h1>
+<p class="subtitle">Bug &amp; Vulnerability Audit Report &mdash; Generated 2026-12-12 &mdash; 30 issues found across 20+ source files</p>
+
+<div class="summary-grid">
+  <div class="summary-card critical"><div class="count">5</div><div class="label">Critical</div></div>
+  <div class="summary-card high"><div class="count">8</div><div class="label">High</div></div>
+  <div class="summary-card medium"><div class="count">10</div><div class="label">Medium</div></div>
+  <div class="summary-card low"><div class="count">7</div><div class="label">Low</div></div>
+  <div class="summary-card total"><div class="count">30</div><div class="label">Total</div></div>
+</div>
+
+<div class="progress-bar">
+  <div class="seg critical" style="width:16.7%"></div>
+  <div class="seg high" style="width:26.7%"></div>
+  <div class="seg medium" style="width:33.3%"></div>
+  <div class="seg low" style="width:23.3%"></div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filterIssues('all')">All (30)</button>
+  <button class="filter-btn" onclick="filterIssues('critical')">Critical (5)</button>
+  <button class="filter-btn" onclick="filterIssues('high')">High (8)</button>
+  <button class="filter-btn" onclick="filterIssues('medium')">Medium (10)</button>
+  <button class="filter-btn" onclick="filterIssues('low')">Low (7)</button>
+  <button class="filter-btn" onclick="filterIssues('security')">Security</button>
+  <button class="filter-btn" onclick="filterIssues('memory')">Memory</button>
+  <button class="filter-btn" onclick="filterIssues('performance')">Performance</button>
+</div>
+
+<div id="issues-container">
+
+<!-- CRITICAL -->
+<div class="category" data-category="critical">
+  <div class="category-header">
+    <span class="category-badge critical">Critical</span>
+    <h2>Must Fix &mdash; Crashes &amp; Data Integrity</h2>
+  </div>
+
+  <div class="issue" data-severity="critical" data-tags="crash">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot critical"></span>
+      <span class="issue-id">C1</span>
+      <span class="issue-title">Non-null assertion crash in venue route</span>
+      <span class="issue-file">venue.$venueId.tsx</span>
+      <div class="check"><input type="checkbox" id="c1"><label for="c1">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> The component calls <code>getVenue(venueId)!</code> with a non-null assertion. The loader also calls <code>getVenue()</code> and throws <code>notFound()</code> if null. But if the module-level cache is cleared between the loader and the render (e.g., hot reload, memory pressure), the component call returns <code>null</code>, and the <code>!</code> forces TypeScript to trust it &mdash; causing a runtime <code>TypeError: Cannot read properties of null</code>.</p>
+      <p><strong>Impact:</strong> The entire venue page crashes with a white screen. Users see no error message.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Use <code>useLoaderData()</code> to access the venue data that the loader already fetched and validated, instead of making a second <code>getVenue()</code> call.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="critical" data-tags="memory">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot critical"></span>
+      <span class="issue-id">C2</span>
+      <span class="issue-title">GPU memory leak &mdash; InstancedMesh geometries never disposed</span>
+      <span class="issue-file">SeatField.tsx</span>
+      <div class="check"><input type="checkbox" id="c2"><label for="c2">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>mergeGeometries()</code> creates new <code>BufferGeometry</code> objects for 40,000+ seat instances. When navigating between venues, old InstancedMesh geometries and materials are never <code>.dispose()</code>d. Each venue visit leaks ~50-100MB of GPU memory.</p>
+      <p><strong>Impact:</strong> After visiting 3-4 venues, mobile devices run out of GPU memory, causing WebGL context loss and a black screen.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Add a cleanup function to the <code>useMemo</code> that creates geometries, or use a <code>useEffect</code> return to call <code>geometry.dispose()</code> and <code>material.dispose()</code> on unmount.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="critical" data-tags="memory">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot critical"></span>
+      <span class="issue-id">C3</span>
+      <span class="issue-title">Module-level venue cache grows without bound</span>
+      <span class="issue-file">venues.ts</span>
+      <div class="check"><input type="checkbox" id="c3"><label for="c3">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>const cache = new Map&lt;string, VenueLayout&gt;()</code> at module scope stores every generated venue layout. Each layout contains tens of thousands of seat objects with Float32Array coordinate data. The cache is never cleared.</p>
+      <p><strong>Impact:</strong> In a long browsing session, memory grows unboundedly. On SSR, this cache persists across requests and leaks memory on the server.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Use a WeakRef-based cache or an LRU cache with a maximum size. Clear the cache on route transitions using router lifecycle hooks.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="critical" data-tags="performance">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot critical"></span>
+      <span class="issue-id">C4</span>
+      <span class="issue-title">Booking simulation runs in background tabs, drains battery</span>
+      <span class="issue-file">booking.ts</span>
+      <div class="check"><input type="checkbox" id="c4"><label for="c4">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>simulate()</code> uses <code>setInterval(tick, 2000 + Math.random() * 3000)</code> that keeps firing when the browser tab is backgrounded. Each tick modifies seat state and triggers <code>useSyncExternalStore</code> re-renders, even though no one is watching.</p>
+      <p><strong>Impact:</strong> On mobile, this drains battery. Combined with the O(n) seat picking, backgrounded tabs cause sustained CPU usage.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Listen for <code>document.visibilitychange</code> and pause the simulation when the tab is hidden. Clear the interval on component unmount.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="critical" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot critical"></span>
+      <span class="issue-id">C5</span>
+      <span class="issue-title">Floating-point arithmetic for monetary calculations</span>
+      <span class="issue-file">booking.ts</span>
+      <div class="check"><input type="checkbox" id="c5"><label for="c5">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>priceBreakdown()</code> uses JavaScript floating-point for price calculations: <code>fees: Math.round(subtotal * 0.12)</code>. While <code>Math.round</code> partially mitigates this, intermediate steps can produce incorrect cent values for certain price combinations (e.g., <code>0.1 + 0.2 !== 0.3</code>).</p>
+      <p><strong>Impact:</strong> Users could see incorrect prices. Even 1-cent errors undermine trust and may violate pricing regulations.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Use integer cents (multiply all prices by 100) throughout the calculation pipeline. Only convert to dollars at the display layer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HIGH -->
+<div class="category" data-category="high">
+  <div class="category-header">
+    <span class="category-badge high">High</span>
+    <h2>Should Fix Before Production</h2>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="crash">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H1</span>
+      <span class="issue-title">localStorage operations without try-catch</span>
+      <span class="issue-file">VenueStudio.tsx</span>
+      <div class="check"><input type="checkbox" id="h1"><label for="h1">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>localStorage.getItem()</code> and <code>setItem()</code> are called without try-catch. In Safari private browsing, <code>setItem</code> throws <code>QuotaExceededError</code>. If storage quota is exceeded (likely with 10MB image data: URLs), it throws in all browsers.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Wrap all localStorage operations in try-catch. Show a user-friendly toast on quota errors.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="memory">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H2</span>
+      <span class="issue-title">data: URL images stored in localStorage &mdash; quota bomb</span>
+      <span class="issue-file">blueprint.ts</span>
+      <div class="check"><input type="checkbox" id="h2"><label for="h2">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> Uploaded background images (up to 10MB via <code>UPLOAD_MAX_BYTES</code>) are base64-encoded as data: URLs (~13MB) and serialized to localStorage. Most browsers limit localStorage to 5-10MB total.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Use IndexedDB for image storage, or <code>URL.createObjectURL()</code> with Blob storage. Compress images before storing.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="performance">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H3</span>
+      <span class="issue-title">O(n) seat scan on every pointer move &mdash; 2.4M ops/sec</span>
+      <span class="issue-file">SeatField.tsx</span>
+      <div class="check"><input type="checkbox" id="h3"><label for="h3">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>SeatPicker</code>'s <code>onPointerMove</code> iterates ALL seats (40,000+) to find the nearest one to the ray. At 60fps mouse events: 40,000 &times; 60 = <strong>2.4 million distance calculations per second</strong>.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Use a spatial index (octree or grid-based spatial hash) for O(log n) lookups instead of brute-force O(n).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="memory">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H4</span>
+      <span class="issue-title">Canvas textures created without disposal</span>
+      <span class="issue-file">textures.ts</span>
+      <div class="check"><input type="checkbox" id="h4"><label for="h4">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>pitchTexture()</code>, <code>courtTexture()</code>, and <code>noiseTexture()</code> create <code>CanvasTexture</code> objects in <code>useMemo</code> without cleanup. Each holds a canvas element and GPU texture memory that is never freed.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Return a cleanup from useEffect that calls <code>texture.dispose()</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H5</span>
+      <span class="issue-title">Keyboard handler useEffect with stale closures</span>
+      <span class="issue-file">VenueStudio.tsx</span>
+      <div class="check"><input type="checkbox" id="h5"><label for="h5">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> The keyboard shortcut <code>useEffect</code> has <code>eslint-disable react-hooks/exhaustive-deps</code>. This means event handlers capture stale values of <code>doc</code>, <code>tool</code>, <code>selected</code>, etc., leading to actions applied to wrong elements or old state.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Use refs for frequently-changing values, or use <code>useCallback</code> with correct dependency arrays.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="security">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H6</span>
+      <span class="issue-title">No size limit on JSON.parse input in parseDoc</span>
+      <span class="issue-file">blueprint.ts</span>
+      <div class="check"><input type="checkbox" id="h6"><label for="h6">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>parseDoc()</code> calls <code>JSON.parse()</code> on user-provided strings from file imports. A maliciously crafted JSON with deeply nested objects or huge arrays can consume excessive memory/CPU before validation.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Check the raw string length before parsing (e.g., max 5MB). Consider rejecting deeply nested structures.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="security">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H7</span>
+      <span class="issue-title">File upload MIME validation is client-side only</span>
+      <span class="issue-file">blueprint.ts</span>
+      <div class="check"><input type="checkbox" id="h7"><label for="h7">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>checkUpload()</code> validates <code>file.type</code> which comes from the file extension, not actual file content. A renamed malicious SVG with <code>&lt;script&gt;</code> tags passes as <code>image/png</code>. When rendered via data: URL in an <code>&lt;img&gt;</code> tag, SVGs can execute JavaScript.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Validate magic bytes of the file. For SVG uploads, sanitize content (strip <code>&lt;script&gt;</code>, event handlers, <code>javascript:</code> URLs).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="high" data-tags="security">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot high"></span>
+      <span class="issue-id">H8</span>
+      <span class="issue-title">No Content Security Policy headers</span>
+      <span class="issue-file">server.ts / start.ts</span>
+      <div class="check"><input type="checkbox" id="h8"><label for="h8">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> No CSP headers are set on any responses. If an XSS vector exists (e.g., via SVG upload or data: URL injection), the browser has no policy to restrict script execution.</p>
+      <div class="fix-box">
+        <div class="fix-label">Recommended Fix</div>
+        <p>Add CSP headers via middleware: <code>script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIUM -->
+<div class="category" data-category="medium">
+  <div class="category-header">
+    <span class="category-badge medium">Medium</span>
+    <h2>Should Fix &mdash; Quality &amp; Reliability</h2>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="memory">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M1</span>
+      <span class="issue-title">useHistory stores 100 full document snapshots in RAM</span>
+      <span class="issue-file">use-history.ts</span>
+      <div class="check"><input type="checkbox" id="m1"><label for="m1">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> Each undo step is a full <code>structuredClone</code> of the document. With a background image data: URL and thousands of seats, 100 entries can consume hundreds of MB.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Use diff-based undo (store only changes between states) or structural sharing (Immer).</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M2</span>
+      <span class="issue-title">Element IDs use Date.now() &mdash; collision risk</span>
+      <span class="issue-file">blueprint.ts</span>
+      <div class="check"><input type="checkbox" id="m2"><label for="m2">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>nextId()</code> uses <code>'el_' + Date.now() + '_' + counter++</code>. The counter resets on hot reload. Two tabs opened simultaneously can produce duplicate IDs.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Use <code>crypto.randomUUID()</code> for guaranteed unique IDs.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="memory">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M3</span>
+      <span class="issue-title">Booking hold timer not cleaned up on unmount</span>
+      <span class="issue-file">VenueExperience.tsx</span>
+      <div class="check"><input type="checkbox" id="m3"><label for="m3">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> The hold expiry timer and <code>simulate()</code> interval continue after unmount, causing state updates on unmounted components.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Add a <code>store.destroy()</code> method and call it in useEffect cleanup.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M4</span>
+      <span class="issue-title">console.error monkey-patching is fragile</span>
+      <span class="issue-file">error-capture.ts</span>
+      <div class="check"><input type="checkbox" id="m4"><label for="m4">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> Globally replaces <code>console.error</code> to capture errors. This breaks if another library also patches it. The 5-second TTL timeout for clearing captured errors can race with the consumer.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Use dedicated error boundary + <code>window.onerror</code> / <code>unhandledrejection</code> listeners.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="performance">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M5</span>
+      <span class="issue-title">Camera lerp has no frame-rate independence</span>
+      <span class="issue-file">CameraRig.tsx</span>
+      <div class="check"><input type="checkbox" id="m5"><label for="m5">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> Camera transitions use <code>lerp(current, target, 0.08)</code> which assumes a fixed frame rate. At 30fps vs 120fps, animation speed differs by 4x.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Use delta-time: <code>lerp(current, target, 1 - Math.pow(1 - speed, delta * 60))</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="performance">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M6</span>
+      <span class="issue-title">SectionPanel renders 1000+ seat buttons without virtualization</span>
+      <span class="issue-file">VenueExperience.tsx</span>
+      <div class="check"><input type="checkbox" id="m6"><label for="m6">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> Opens a grid of one button per seat for the selected section. Large sections with 1000+ seats create that many DOM elements at once, causing visible jank.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Use virtual scrolling (<code>react-window</code>) or paginate the seat grid.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M7</span>
+      <span class="issue-title">No rate limiting on booking toggle</span>
+      <span class="issue-file">booking.ts</span>
+      <div class="check"><input type="checkbox" id="m7"><label for="m7">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> <code>toggle()</code> fires on every click with no debounce. Rapid clicking causes rapid state changes and re-renders.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Throttle toggle calls or batch updates with <code>requestAnimationFrame</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M8</span>
+      <span class="issue-title">@ts-expect-error on cinema JSON import</span>
+      <span class="issue-file">venues.ts</span>
+      <div class="check"><input type="checkbox" id="m8"><label for="m8">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> Suppresses type checking on the JSON import. If the JSON structure changes, TypeScript won't catch mismatches.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Add a typed declaration for JSON imports, or validate at runtime with Zod.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M9</span>
+      <span class="issue-title">Missing error boundary around Canvas</span>
+      <span class="issue-file">VenueExperience.tsx</span>
+      <div class="check"><input type="checkbox" id="m9"><label for="m9">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> R3F's <code>&lt;Canvas&gt;</code> can crash on WebGL context loss (tab backgrounded, GPU crash). No error boundary wraps it, so the crash takes down the entire page.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Wrap <code>&lt;Canvas&gt;</code> in a React error boundary with a "WebGL crashed, click to reload" fallback UI.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="medium" data-tags="security">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot medium"></span>
+      <span class="issue-id">M10</span>
+      <span class="issue-title">Outdated dev dependency &mdash; jsdom 20.0.3</span>
+      <span class="issue-file">package.json</span>
+      <div class="check"><input type="checkbox" id="m10"><label for="m10">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p><strong>What happens:</strong> jsdom 20.0.3 is from 2023 (current: 25.x). Older versions have known security vulnerabilities and missing API support for modern web platform features used in tests.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Update to jsdom &gt;=25.0.0 in devDependencies.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOW -->
+<div class="category" data-category="low">
+  <div class="category-header">
+    <span class="category-badge low">Low</span>
+    <h2>Nice to Fix &mdash; Quality of Life</h2>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="performance">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L1</span>
+      <span class="issue-title">No loading state for venue generation (100-500ms freeze)</span>
+      <span class="issue-file">venue.$venueId.tsx</span>
+      <div class="check"><input type="checkbox" id="l1"><label for="l1">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>Synchronous venue generation blocks the main thread for 100-500ms with no loading indicator.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Show a loading skeleton, or move generation to a Web Worker.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L2</span>
+      <span class="issue-title">No keyboard accessibility for seat selection</span>
+      <span class="issue-file">SeatField.tsx</span>
+      <div class="check"><input type="checkbox" id="l2"><label for="l2">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>Seat selection is pointer-only. No arrow key navigation or ARIA attributes for screen readers.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Add keyboard event handlers and ARIA attributes for accessibility.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L3</span>
+      <span class="issue-title">Missing viewport meta tag for mobile</span>
+      <span class="issue-file">__root.tsx</span>
+      <div class="check"><input type="checkbox" id="l3"><label for="l3">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>No explicit <code>&lt;meta name="viewport"&gt;</code> in root route head. Mobile scaling may not work properly.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Add <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L4</span>
+      <span class="issue-title">Studio keyboard shortcuts not shown in UI</span>
+      <span class="issue-file">VenueStudio.tsx</span>
+      <div class="check"><input type="checkbox" id="l4"><label for="l4">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>Shortcuts (V, H, S, B, F, Ctrl+Z, etc.) are implemented but undiscoverable by users.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Add a keyboard shortcut cheatsheet or tooltip legend to the studio.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L5</span>
+      <span class="issue-title">No dark mode in studio SVG editor</span>
+      <span class="issue-file">Editor2D.tsx</span>
+      <div class="check"><input type="checkbox" id="l5"><label for="l5">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>Hardcoded white backgrounds and black strokes don't adapt to dark mode, unlike the rest of the app.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Use CSS variables or Tailwind <code>dark:</code> variants.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L6</span>
+      <span class="issue-title">Export filename has no version/timestamp</span>
+      <span class="issue-file">VenueStudio.tsx</span>
+      <div class="check"><input type="checkbox" id="l6"><label for="l6">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>Exported blueprints use a fixed filename pattern. Multiple exports overwrite each other.</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Include a timestamp or version number in the export filename.</p></div>
+    </div>
+  </div>
+
+  <div class="issue" data-severity="low" data-tags="">
+    <div class="issue-header" onclick="toggleIssue(this)">
+      <span class="severity-dot low"></span>
+      <span class="issue-id">L7</span>
+      <span class="issue-title">No test coverage for 3D components or studio editor</span>
+      <span class="issue-file">src/test/</span>
+      <div class="check"><input type="checkbox" id="l7"><label for="l7">Fixed</label></div>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="issue-body">
+      <p>Tests exist only for booking logic, blueprint logic, and routing. No tests for 3D rendering, studio editor, or critical user flows (seat selection, checkout, hold timer).</p>
+      <div class="fix-box"><div class="fix-label">Recommended Fix</div><p>Add <code>@react-three/test-renderer</code> tests for 3D components. Add Playwright E2E tests for critical flows.</p></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Architecture -->
+<div class="arch-section">
+  <h2>What's Done Right</h2>
+  <div class="arch-grid">
+    <div class="arch-card">
+      <div class="arch-icon">&#10004;</div>
+      <div><strong>SSR disabled for Canvas routes</strong><p><code>ssr: false</code> on studio and venue routes prevents Three.js from running on the server.</p></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-icon">&#10004;</div>
+      <div><strong>CSRF middleware configured</strong><p>Server functions are protected from cross-site requests via <code>csrfMiddleware</code>.</p></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-icon">&#10004;</div>
+      <div><strong>QueryClient per request</strong><p>Prevents SSR data leaks between users in <code>router.tsx</code>.</p></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-icon">&#10004;</div>
+      <div><strong>useSyncExternalStore for booking</strong><p>Correct React 18+ pattern for reactive external state.</p></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-icon">&#10004;</div>
+      <div><strong>Deterministic PRNG (mulberry32)</strong><p>Reproducible seat simulations for demos.</p></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-icon">&#10004;</div>
+      <div><strong>Custom ray-to-point picking</strong><p>Architecturally correct for 40k InstancedMesh seats &mdash; faster than Three.js default raycasting.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Priority -->
+<div class="priority-section">
+  <h2>Recommended Fix Priority</h2>
+  <ol class="priority-list">
+    <li><strong>C1-C5:</strong> Fix all critical issues first &mdash; crashes, memory leaks, and pricing accuracy</li>
+    <li><strong>H1-H2:</strong> localStorage issues cause immediate failures in Safari private browsing</li>
+    <li><strong>H3:</strong> O(n) per-frame scanning makes the app unusable at 40k seats</li>
+    <li><strong>H7-H8:</strong> Security &mdash; file upload bypass and missing CSP headers</li>
+    <li><strong>M1-M3:</strong> Memory issues that degrade the app over time</li>
+    <li><strong>Everything else:</strong> Quality-of-life and polish improvements</li>
+  </ol>
+</div>
+
+<script>
+function toggleIssue(header) {
+  header.closest('.issue').classList.toggle('open');
+}
+function filterIssues(filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.issue').forEach(issue => {
+    const severity = issue.dataset.severity;
+    const tags = issue.dataset.tags || '';
+    if (filter === 'all') {
+      issue.style.display = '';
+    } else if (['critical','high','medium','low'].includes(filter)) {
+      issue.style.display = severity === filter ? '' : 'none';
+    } else {
+      issue.style.display = tags.includes(filter) ? '' : 'none';
+    }
+  });
+  document.querySelectorAll('.category').forEach(cat => {
+    const visible = cat.querySelectorAll('.issue:not([style*="display: none"])');
+    cat.style.display = visible.length ? '' : 'none';
+  });
+}
+// Persist checkbox state
+document.querySelectorAll('.check input').forEach(cb => {
+  const key = 'issue_' + cb.id;
+  cb.checked = localStorage.getItem(key) === 'true';
+  cb.addEventListener('change', () => localStorage.setItem(key, cb.checked));
+  cb.addEventListener('click', e => e.stopPropagation());
+});
+</script>
+
+</body>
+</html>

@@ -44,6 +44,7 @@ export const Route = createFileRoute("/venue/$venueId")({
 
 function VenuePage() {
   const { id } = Route.useLoaderData();
-  const venue = getVenue(id)!;
+  const venue = getVenue(id);
+  if (!venue) return <div className="flex min-h-screen items-center justify-center"><p>Venue not found</p></div>;
   return <VenueExperience key={id} venue={venue} />;
 }

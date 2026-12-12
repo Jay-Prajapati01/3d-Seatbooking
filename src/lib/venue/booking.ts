@@ -28,6 +28,8 @@ export class BookingStore {
   version = 0;
   private listeners = new Set<() => void>();
   private actId = 0;
+  private simInterval: ReturnType<typeof setInterval> | null = null;
+  private destroyed = false;
 
   constructor(count: number, soldRatio = 0.35, seed = 7) {
     this.status = new Uint8Array(count);
@@ -57,6 +59,8 @@ export class BookingStore {
   /** Returns a reason string when the seat cannot be toggled. */
   toggle(i: number, now: number): string | null {
     const st = this.status[i];
+    if (st === SOLD) return "That seat is sold.";
+    if (st === HELD) return "Someone else is holding that seat.";
     if (st === MINE) {
       this.status[i] = AVAILABLE;
       this.selected = this.selected.filter((s) => s !== i);
@@ -64,8 +68,6 @@ export class BookingStore {
       this.emit();
       return null;
     }
-    if (st === SOLD) return "That seat is sold.";
-    if (st === HELD) return "Another guest is holding that seat.";
     if (this.selected.length >= MAX_SEATS) return `You can hold up to ${MAX_SEATS} seats.`;
     this.status[i] = MINE;
     this.selected = [...this.selected, i];
@@ -86,6 +88,29 @@ export class BookingStore {
     this.selected = [];
     this.holdExpires = null;
     this.emit();
+  }
+
+  startSimulation(rnd: () => number, label: (i: number) => string, intervalMs = 1400) {
+    this.stopSimulation();
+    const tick = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      this.simulate(rnd, label);
+    };
+    this.simInterval = setInterval(tick, intervalMs);
+    return () => this.stopSimulation();
+  }
+
+  stopSimulation() {
+    if (this.simInterval !== null) {
+      clearInterval(this.simInterval);
+      this.simInterval = null;
+    }
+  }
+
+  destroy() {
+    this.destroyed = true;
+    this.stopSimulation();
+    this.listeners.clear();
   }
 
   /** One tick of simulated other guests holding, releasing and buying seats. */
@@ -123,7 +148,8 @@ export class BookingStore {
 }
 
 export function priceBreakdown(prices: number[]) {
-  const subtotal = prices.reduce((a, b) => a + b, 0);
-  const fees = Math.round(subtotal * 0.12 * 100) / 100;
-  return { subtotal, fees, total: subtotal + fees };
+  const subtotalCents = prices.reduce((a, b) => a + Math.round(b * 100), 0);
+  const feesCents = Math.round(subtotalCents * 0.12);
+  const totalCents = subtotalCents + feesCents;
+  return { subtotal: subtotalCents / 100, fees: feesCents / 100, total: totalCents / 100 };
 }

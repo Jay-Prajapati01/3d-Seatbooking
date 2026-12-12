@@ -75,8 +75,10 @@ export const BLOCK_DEFAULTS: Record<BlockType, { w: number; d: number; h: number
 
 export const SECTION_DEFAULTS = { bulge: 0, rows: 12, rowDepth: 0.85, riser: 0.38, baseElev: 0.4, spacing: 0.52, tier: 1 };
 
-let counter = 0;
-export const newId = (p: string) => `${p}${Date.now().toString(36)}${(counter++).toString(36)}`;
+export const newId = (p: string) =>
+  typeof crypto !== "undefined" && crypto.randomUUID
+    ? `${p}${crypto.randomUUID().slice(0, 12)}`
+    : `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 export function blankDoc(width = 80, depth = 60): BlueprintDoc {
   return {
@@ -151,6 +153,12 @@ export function sectionFootprint(s: SectionEl, focal: Pt): Pt[] {
 export const UPLOAD_TYPES = ["image/png", "image/jpeg", "image/svg+xml", "image/webp"];
 export const UPLOAD_MAX_BYTES = 10 * 1024 * 1024;
 
+const MAGIC_BYTES: Record<string, number[][]> = {
+  "image/png": [[0x89, 0x50, 0x4e, 0x47]],
+  "image/jpeg": [[0xff, 0xd8, 0xff]],
+  "image/webp": [[0x52, 0x49, 0x46, 0x46]],
+};
+
 /** Checks a plan file before upload; returns an error to show, or null. */
 export function checkUpload(file: { type: string; size: number }): string | null {
   if (!UPLOAD_TYPES.includes(file.type)) return "Use a PNG, JPG, WebP or SVG image of the floor plan.";
@@ -158,8 +166,30 @@ export function checkUpload(file: { type: string; size: number }): string | null
   return null;
 }
 
+export async function checkUploadContent(file: File): Promise<string | null> {
+  const basic = checkUpload(file);
+  if (basic) return basic;
+  if (file.type === "image/svg+xml") {
+    const text = await file.slice(0, 4096).text();
+    if (/<script[\s>]/i.test(text) || /\bon\w+\s*=/i.test(text) || /javascript:/i.test(text)) {
+      return "That SVG contains scripts. Remove them and try again.";
+    }
+    return null;
+  }
+  const expected = MAGIC_BYTES[file.type];
+  if (expected) {
+    const header = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    const valid = expected.some((sig) => sig.every((b, i) => header[i] === b));
+    if (!valid) return "The file content doesn't match its extension. Re-export it as a real image.";
+  }
+  return null;
+}
+
+const MAX_DOC_SIZE = 5 * 1024 * 1024;
+
 /** Parses an exported project file; returns null when it isn't one. */
 export function parseDoc(text: string): BlueprintDoc | null {
+  if (text.length > MAX_DOC_SIZE) return null;
   try {
     const d = JSON.parse(text) as Partial<BlueprintDoc>;
     if (d.version !== 1 || !Array.isArray(d.elements) || typeof d.width !== "number" || !d.focal) return null;
